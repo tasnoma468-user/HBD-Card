@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d3e70">
+  <title>هدية صغيره لحبيب عيوني </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <div class="paper-grain"></div>
+
+    <section id="lockScreen" class="screen lock-screen">
+      <div class="tiny-envelope" aria-hidden="true"><span></span></div>
+      <p class="eyebrow">A LITTLE SOMETHING</p>
+      <h1 class="script-title">just for you</h1>
+      <p class="lock-hint">فيه حاجة حلوة مستنياك...</p>
+      <form id="unlockForm" class="unlock-form">
+        <input id="secretInput" type="password" autocomplete="off" placeholder="اكتب الكود السري هنا" aria-label="الكود السري">
+        <button type="submit" class="pill-button">UNLOCK</button>
+      </form>
+      <p id="errorMessage" class="error" role="status"></p>
+    </section>
+
+    <section id="envelopeScreen" class="screen envelope-screen hidden">
+      <div class="envelope-wrap">
+        <button id="envelopeButton" class="envelope" aria-label="افتح الظرف">
+          <span class="envelope-back"></span>
+          <span class="letter-peek">
+            <strong>سنينك جميلة يا عمر غزوله</strong>
+            <small>حمصه</small>
+          </span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="flower-sticker">💐</span>
+          <span class="heart-sticker">♥</span>
+        </button>
+      </div>
+      <p class="envelope-caption">I wrote this just for you</p>
+      <button id="openLetterButton" class="pill-button">TAP TO OPEN</button>
+    </section>
+
+    <section id="celebrationScreen" class="screen celebration-screen hidden">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <h1 class="birthday-title">سنينك جميلة يا عمر غزوله</h1>
+      <p class="recipient-name">أحمد</p>
+      <div class="cake-scene" aria-label="كيكة عيد ميلاد">
+        <div class="sparkles">✦　✧　✦</div>
+        <div class="candles"><i></i><i></i><i></i></div>
+        <div class="cake">
+          <div class="icing"></div>
+          <div class="cake-decoration">♡　✿　♡　✿　♡</div>
+        </div>
+        <div class="cake-plate"></div>
+      </div>
+      <p class="section-script">Happy Birthday sokkarty</p>
+      <div class="ornament">❧ 〜〜〜〜〜〜〜〜〜〜〜〜〜 ❧</div>
+
+      <article class="message-card">
+        <h2>فالحالات اللي زي دي بنقول ايه؟</h2>
+        <p id="messageText"></p>
+      </article>
+
+      <section class="media-section">
+        <h2 class="section-script">تعالى نشوف</h2>
+        <div class="song-card">
+          <div class="song-icon">♫</div>
+          <div class="song-info">
+            <strong id="songTitle">أغنيتنا المفضلة</strong>
+            <span id="songArtist">اضغط تشغيل واسمعها</span>
+          </div>
+          <audio id="songPlayer" controls preload="metadata">
+            <source id="songSource" src="media/song.mp3" type="audio/mpeg">
+            المتصفح لا يدعم تشغيل الصوت.
+          </audio>
+          <p class="media-note" id="songNote">شايفه فيها كل فترات البعد والقرب بيننا</p>
+        </div>
+      </section>
+
+      <section class="media-section">
+        <h2 class="section-script">FROM OUR ALBUMS</h2>
+        <p class="photo-caption">على مر سنيننا سوا ♥</p>
+        <div id="photoGallery" class="photo-gallery"></div>
+      </section>
+
+      <footer>Made with love, just for you ♥</footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+* { box-sizing: border-box; }
+:root {
+  --navy: #1d3e70;
+  --blue: #315b96;
+  --ink: #203f78;
+  --paper: #eef9ff; /* سماوي فاتح جدًا: لون خلفية الكارد */
+  --line: #9ba8c2;
+}
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  background: radial-gradient(circle at 20% 10%, #fff 0, #e9f7fe 55%, #ddf1fc 100%);
+  font-family: "Cairo", sans-serif;
+}
+.app {
+  width: min(100%, 560px); min-height: 100vh; margin: auto; position: relative;
+  overflow: hidden; padding: 38px 22px 50px;
+  background: repeating-linear-gradient(90deg, rgba(49,91,150,.018) 0 1px, transparent 1px 4px),
+              var(--paper);
+}
+.paper-grain { pointer-events:none; position:absolute; inset:0; opacity:.2; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"); }
+.screen { position:relative; z-index:1; min-height: calc(100vh - 88px); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; animation: fadeIn .8s ease both; }
+.hidden { display:none !important; }
+.tiny-envelope { width:142px; height:100px; border-radius:12px; background:#29466f; position:relative; margin-bottom:40px; box-shadow:0 12px 25px #233c652c; }
+.tiny-envelope:before,.tiny-envelope:after {content:""; position:absolute; top:0; width:100%; height:100%; border:1px solid #b9b49d; border-radius:12px; }
+.tiny-envelope:before { background:linear-gradient(145deg,transparent 49.5%,#b9b49d 50%,transparent 50.8%); }
+.tiny-envelope:after { background:linear-gradient(35deg,transparent 49.5%,#b9b49d 50%,transparent 50.8%); }
+.eyebrow { letter-spacing:5px; font: 13px Georgia,serif; margin:0 0 8px; }
+.script-title,.section-script { font-family:"Great Vibes",cursive; font-weight:400; color:#254b9b; }
+.script-title { font-size: clamp(56px, 13vw, 78px); margin:0 0 8px; }
+.lock-hint { color:#69748a; margin:0 0 20px; }
+.unlock-form { width:min(100%,390px); display:grid; gap:18px; justify-items:center; }
+input { width:100%; border:1.5px solid var(--line); border-radius:40px; background:#ffffffa8; padding:18px 22px; font:600 17px Cairo; text-align:center; color:var(--ink); outline:none; box-shadow:0 5px 15px #233c6510; }
+input:focus { border-color:var(--blue); box-shadow:0 0 0 4px #315b961c; }
+.pill-button { border:1.5px solid #8e9bb8; border-radius:40px; padding:12px 42px; min-width:190px; background:#e8e8edb8; color:#334a7d; font: 15px Georgia,serif; letter-spacing:4px; cursor:pointer; transition:.25s; }
+.pill-button:hover { background:#dce3f1; transform:translateY(-2px); }
+.error { min-height:25px; color:#a53c4c; font-size:14px; }
+.envelope-wrap { width:min(100%,420px); perspective:1000px; margin-bottom:28px; }
+.envelope { width:100%; aspect-ratio:1.35; position:relative; border:0; background:transparent; cursor:pointer; filter:drop-shadow(0 18px 18px #1d31552b); }
+.envelope-back { position:absolute; inset:0; background:#345782; border-radius:8px; }
+.envelope-front { position:absolute; inset:0; background:linear-gradient(145deg,#426998,#294a77); clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%); border-radius:8px; }
+.envelope-flap { position:absolute; inset:0; background:#29466f; clip-path:polygon(0 0,100% 0,50% 56%); transform-origin:top; transition:transform .8s ease; z-index:4; }
+.letter-peek { position:absolute; z-index:2; left:7%; right:7%; top:8%; height:83%; background:#fffdf4; display:flex; flex-direction:column; justify-content:flex-start; align-items:center; padding:22px 8px; gap:4px; transition:transform 1s ease; color:#24498f; font-family:Amiri,serif; font-size:clamp(18px,5vw,26px); }
+.letter-peek small {font-size:20px}
+.envelope.open .envelope-flap { transform:rotateX(180deg); z-index:1; }
+.envelope.open .letter-peek { transform:translateY(-48%); }
+.flower-sticker {position:absolute; z-index:5; left:-10px; bottom:-10px; font-size:62px; filter:drop-shadow(0 4px 3px #1113);}
+.heart-sticker {position:absolute; z-index:5; right:12%; bottom:17%; color:#234d9c; font-size:30px;}
+.envelope-caption {font:italic 27px "Great Vibes",cursive; margin:0 0 22px; color:#24498f;}
+.envelope-screen .pill-button {min-width:220px;}
+.celebration-screen { justify-content:flex-start; padding-top:12px; }
+.birthday-title {font:700 clamp(34px,9vw,50px) "Amiri",serif; color:#244a95; margin:12px 0 0; line-height:1.5;}
+.recipient-name {font:700 30px "Amiri",serif; margin:0 0 10px; color:#244a95;}
+.cake-scene { width:min(88%,350px); height:245px; position:relative; display:flex; align-items:flex-end; justify-content:center; margin:0 auto 8px; }
+.cake { width:85%; height:105px; position:relative; border-radius:12px 12px 25px 25px; background:linear-gradient(90deg,#e8d9cb,#fff2e4 45%,#e4d1c3); box-shadow:inset 0 -12px #d5b9aa,0 12px 15px #1c315322; }
+.icing {position:absolute; top:-13px; left:0; right:0; height:34px; border-radius:50%; background:#fffaf2; border-bottom:5px dotted #d8b9a8;}
+.cake-decoration {position:absolute; top:40px; left:0; right:0; color:#b47b91; font-size:23px;}
+.cake-plate {position:absolute; bottom:-10px; width:95%; height:17px; border-radius:50%; background:#d8deea; box-shadow:0 5px 10px #243b6022;}
+.candles {position:absolute; z-index:2; top:43px; display:flex; gap:25px;}
+.candles i {width:8px;height:52px;background:repeating-linear-gradient(45deg,#315b96 0 5px,#f7f0e6 5px 10px);border-radius:4px;position:relative;}
+.candles i:before {content:"";position:absolute;width:13px;height:18px;border-radius:50% 50% 50% 0;background:#ffc65b;top:-22px;left:-2px;transform:rotate(-45deg);filter:drop-shadow(0 0 8px #ffcb6c);}
+.sparkles {position:absolute;top:0;font-size:28px;color:#315b96;animation:twinkle 1.4s infinite alternate;}
+.section-script {font-size:52px; margin:10px 0 0;}
+.ornament {font-size:19px;letter-spacing:2px;color:#315b96;margin:0 0 14px;}
+.message-card {width:100%; border:2px solid #315b96; border-radius:22px; padding:22px 19px; background:#f6fcff; position:relative; margin:0 0 28px;}
+.message-card:before {content:"❧";position:absolute;top:-16px;right:15px;background:var(--paper);padding:0 7px;font-size:25px;}
+.message-card h2 {font:32px "Amiri",serif;margin:0 0 10px;color:#244a95;}
+.message-card p {white-space:pre-line;line-height:2.15;font-size:16px;font-weight:600;margin:0;color:#244477;}
+.media-section {width:100%; margin:8px 0 28px;}
+.media-section .section-script {margin-bottom:10px;}
+.song-card {background:#1e4778;color:#fff;border-radius:22px;padding:20px;box-shadow:0 12px 25px #203c6426;text-align:center;}
+.song-icon {font-size:28px;}
+.song-info {display:grid;gap:3px;margin-bottom:14px;font-family:Amiri,serif;}
+.song-info strong {font-size:23px}.song-info span {color:#c5d4ec;}
+audio {width:100%;height:40px;}
+.media-note {font-size:12px;color:#d3def0;margin:10px 0 0;}
+.photo-caption {margin:0 0 14px;}
+
+/* معرض الصور: صورة في كل صف بعرض الكارد، ومن غير قص */
+.photo-gallery {display:flex;flex-direction:column;gap:32px;} /* gap = المسافة بين الصور */
+.photo-item {margin:0;width:100%;background:#fff;padding:8px 8px 0;border-radius:18px;box-shadow:0 6px 16px #203c6420;}
+.photo-item img {display:block;width:100%;height:auto;border-radius:12px;}
+.photo-item figcaption {min-height:46px;padding:10px 8px;font-size:14px;font-weight:600;line-height:1.8;color:var(--ink);}
+.photo-placeholder {min-height:145px;border:1px dashed #8798b8;border-radius:12px;display:grid;place-items:center;color:#65779b;background:var(--paper);font-size:13px;padding:12px;}
+
+footer {font:italic 20px "Great Vibes",cursive;margin:20px 0;color:#315b96;}
+.confetti {position:fixed;inset:0;pointer-events:none;z-index:5;}
+.confetti b {position:absolute;top:-20px;width:8px;height:13px;background:#315b96;animation:fall 2.8s ease-in forwards;}
+@keyframes fadeIn {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fall {to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes twinkle {to{transform:scale(1.15);opacity:.45}}
+@media(max-width:380px){.app{padding-inline:16px}.message-card{padding:18px 14px}.message-card p{font-size:15px}.cake-scene{height:215px}}
